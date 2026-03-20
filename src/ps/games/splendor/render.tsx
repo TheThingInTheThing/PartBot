@@ -1,4 +1,5 @@
-import { LogEntry } from '@/ps/games/render';
+import { getMsg } from '@/ps/games/game';
+import { GameHeader, LogEntry } from '@/ps/games/render';
 import { ACTIONS, AllTokenTypes, MAX_TOKEN_COUNT, TOKEN_TYPE, TokenTypes, VIEW_ACTION_TYPE } from '@/ps/games/splendor/constants';
 import metadata from '@/ps/games/splendor/metadata.json';
 import { Username } from '@/utils/components';
@@ -10,8 +11,6 @@ import type { Splendor } from '@/ps/games/splendor/index';
 import type { Log } from '@/ps/games/splendor/logs';
 import type { Board, Card, PlayerData, RenderCtx, TokenCount, Trainer, ViewType } from '@/ps/games/splendor/types';
 import type { CSSProperties, ReactElement, ReactNode } from 'react';
-
-type This = { msg: string };
 
 function getArtUrl(type: 'pokemon' | 'trainers' | 'type' | 'other', path: string, tag: 'img' | 'bg' = 'bg'): string {
 	const baseURL = path.startsWith('http') ? path : `${process.env.WEB_URL}/static/splendor/${type}/${path}`;
@@ -768,16 +767,17 @@ export function PlayerSummary({ data }: { data: PlayerData }): ReactElement {
 	);
 }
 
-export function render(this: This, ctx: RenderCtx): ReactElement {
+export function render(ctx: RenderCtx): ReactElement {
+	const msg = getMsg();
 	return (
 		<center>
-			<h1 style={ctx.dimHeader ? { color: 'gray' } : {}}>{ctx.header}</h1>
+			<GameHeader header={ctx.header} dimHeader={ctx.dimHeader} />
 			<div style={{ zoom: '50%' }}>
-				<BaseBoard board={ctx.board} onClick={ctx.view.active ? this.msg : undefined} view={ctx.view} $T={ctx.$T} />
+				<BaseBoard board={ctx.board} onClick={ctx.view.active ? msg : undefined} view={ctx.view} $T={ctx.$T} />
 				<div style={{ height: 48 }} />
 				{ctx.view.type === 'player' ? (
 					<>
-						<ActivePlayer data={ctx.players[ctx.view.self]} action={ctx.view} onClick={this.msg} cap={ctx.cap} $T={ctx.$T} />
+						<ActivePlayer data={ctx.players[ctx.view.self]} action={ctx.view} onClick={msg} cap={ctx.cap} $T={ctx.$T} />
 						<hr />
 					</>
 				) : null}
