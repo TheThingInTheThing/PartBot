@@ -536,7 +536,9 @@ export class Splendor extends BaseGame<State> {
 		this.state.actionState = { action: VIEW_ACTION_TYPE.NONE };
 		this.update(user.id);
 		this.chatLog(logEntry);
-		this.endTurn();
+
+		if (this.gameCanEnd()) return this.end();
+		else this.endTurn();
 	}
 
 	onEnd(type?: EndType): TranslatedText {
